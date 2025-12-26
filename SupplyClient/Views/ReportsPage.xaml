@@ -1,0 +1,48 @@
+﻿<Window x:Class="SupplySystemClient.Views.ReportsPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SupplySystemClient.Views"
+        mc:Ignorable="d"
+        Title="Отчеты">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <ComboBox x:Name="cmbReports" 
+                      Width="300" 
+                      Margin="0,0,10,0"
+                      SelectionChanged="ReportSelectionChanged">
+                <ComboBoxItem Content="Остатки товаров на складе"/>
+                <ComboBoxItem Content="Объемы заказов на текущий месяц"/>
+                <ComboBoxItem Content="Отгрузки по магазинам"/>
+                <ComboBoxItem Content="Требуется срочная допоставка"/>
+                <ComboBoxItem Content="Невостребованные товары"/>
+            </ComboBox>
+
+            <Button Content="Сформировать" 
+                    Click="GenerateReport_Click"
+                    Background="#27ae60" 
+                    Foreground="White"
+                    Padding="20,5"/>
+
+            <Button Content="Экспорт в Excel" 
+                    Click="ExportToExcel_Click"
+                    Background="#2980b9" 
+                    Foreground="White"
+                    Padding="20,5"
+                    Margin="10,0,0,0"/>
+        </StackPanel>
+        
+        <DataGrid Grid.Row="1" 
+                  x:Name="reportGrid" 
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  Margin="10"
+                  AlternatingRowBackground="#f8f9fa"/>
+    </Grid>
+</Window>
